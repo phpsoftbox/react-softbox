@@ -1,0 +1,33 @@
+name: ReactSoftBox CI
+
+on:
+  pull_request:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build ReactSoftBox and Playground
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Build package
+        run: |
+          npm exec --yes --package=yarn@1.22.22 -- yarn install --frozen-lockfile --non-interactive
+          npm exec --yes --package=yarn@1.22.22 -- yarn build
+
+      - name: Build Playground
+        working-directory: playground
+        run: |
+          npm exec --yes --package=yarn@1.22.22 -- yarn install --frozen-lockfile --non-interactive
+          npm exec --yes --package=yarn@1.22.22 -- yarn build
