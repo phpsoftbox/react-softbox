@@ -1,0 +1,7 @@
+services:
+  playground:
+    build:
+      context: .
+      dockerfile: playground/Dockerfile
+    expose:
+      - "80"

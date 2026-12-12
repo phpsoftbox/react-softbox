@@ -10,6 +10,7 @@ export default defineConfig({
     strictPort: true,
   },
   resolve: {
+    dedupe: ['react', 'react-dom'],
     alias: {
       '@phpsoftbox/react-softbox': path.resolve(import.meta.dirname, '../src'),
       '@': path.resolve(import.meta.dirname, 'src'),
